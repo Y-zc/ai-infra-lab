@@ -61,3 +61,8 @@ Windows 下若本地文件 URI 被解析为带前导斜杠的盘符路径，PyAr
 [第 602 篇 Ray Data 实战](https://blog.csdn.net/sjdgehi/article/details/173058662) · [运行说明与边界测试](ray-data-pipeline/README.md) · [流水线源码](ray-data-pipeline/pipeline.py)
 
 两批文档分别清洗后仍有 1080 行。按文档 ID 分组、保留最高有效修订后得到 900 行。此实验使用独立依赖，请按子目录说明运行。
+## 04 · PDF 解析与任务恢复
+
+[运行说明](pdf-processing/README.md) · [源码](pdf-processing/pipeline.py)
+
+12 份合成文档演示租约回收、超时退避、异常隔离与旧结果防覆盖。
