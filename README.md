@@ -1,5 +1,7 @@
 # AI Infra Lab
 
+[AI Infra 实战专栏](https://blog.csdn.net/sjdgehi/category_13233773.html)
+
 用合成数据复现 AI 数据工程中容易混淆的行为。每个实验都带断言，失败时请保留堆栈和依赖版本。
 
 ## 运行环境
@@ -13,7 +15,7 @@ python lance-benchmark/compare.py
 
 ## 01 · 追加 2000 行，为什么只有 1800 个 ID？
 
-[对照实验](lance-benchmark/compare.py) 写入 0–999 和 800–1799 两批数据。每行含 id 与 text。输出元组依次表示总行数、唯一 ID 数和 ID 900 出现次数。
+[第 601 篇选型文章](https://blog.csdn.net/sjdgehi/article/details/173057767) · [对照实验](lance-benchmark/compare.py) 写入 0–999 和 800–1799 两批数据。每行含 id 与 text。输出元组依次表示总行数、唯一 ID 数和 ID 900 出现次数。
 
 - Parquet 由应用保存第一批路径列表，假设文件不可变。
 - Lance 通过数据集版本读取首批数据。
