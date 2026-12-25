@@ -1,5 +1,7 @@
 # Ray Data 文档清洗和跨批去重
 
+[第 602 篇 Ray Data 实战](https://blog.csdn.net/sjdgehi/article/details/173058662)
+
 同一个文档的两个版本分布在不同的 Parquet 文件。实验要求保留每个 ID 的最新有效正文，空白修订不会覆盖已有内容。输入由脚本生成，训练或业务数据均不需要。
 
 ## 运行
