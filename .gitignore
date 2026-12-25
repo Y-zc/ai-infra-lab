@@ -1,0 +1,7 @@
+.venv/
+*.log
+cp.txt
+__pycache__/
+*.pyc
+.env
+target/

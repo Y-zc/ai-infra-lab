@@ -1,0 +1,55 @@
+# AI Infra Lab
+
+用合成数据复现 AI 数据工程中容易混淆的行为。每个实验都带断言，失败时请保留堆栈和依赖版本。
+
+## 运行环境
+
+Python 3.11。创建并激活独立虚拟环境后，在仓库根目录运行以下命令。
+
+~~~sh
+python -m pip install -r requirements.txt
+python lance-benchmark/compare.py
+~~~
+
+## 01 · 追加 2000 行，为什么只有 1800 个 ID？
+
+[对照实验](lance-benchmark/compare.py) 写入 0–999 和 800–1799 两批数据。每行含 id 与 text。输出元组依次表示总行数、唯一 ID 数和 ID 900 出现次数。
+
+- Parquet 由应用保存第一批路径列表，假设文件不可变。
+- Lance 通过数据集版本读取首批数据。
+- Iceberg 使用进程内目录和本地仓库，按快照 ID 读取首批数据，并列出当前快照的数据文件格式。
+
+只比较读写语义，临时目录随实验结束清理。不要用这组小样本推断生产性能。去重规则取决于业务键，三种写法都没有主动执行合并。
+
+## 02 · Kafka 写入 Lance 后跳过提交
+
+[文章](https://blog.csdn.net/sjdgehi/article/details/173057246) · [消费者代码](kafka-lance-pipeline/demo.py)
+
+准备 JDK 17 和 Maven，设置 JAVA_HOME，确认 127.0.0.1 的 39092 与 39093 端口空闲。在同一虚拟环境执行以下命令。
+
+~~~sh
+cd kafka-lance-pipeline
+mvn dependency:build-classpath -Dmdep.outputFile=cp.txt
+python run.py
+~~~
+
+脚本在临时目录启动 Kafka 3.9.1 单节点 KRaft 实例，写入四条文档事件，模拟首次写入成功但未提交位点，再由同一消费组重放。正常完成时会关闭本次启动的进程。只在隔离测试环境运行，不需要连接业务集群。
+
+~~~text
+3 3 ['A:1', 'A:2', 'B:1'] -1001
+append 6
+3 3 ['A:1', 'A:2', 'B:1'] 4
+~~~
+
+直接追加会重复写入。按版本键合并后仍有三行。实验只覆盖单分区、单写入者，未验证并发写入或跨系统事务。
+
+## 对照实验实测输出
+
+~~~text
+Parquet (1000, 1000, 1) (2000, 1800, 2)
+Lance (1000, 1000, 1) (2000, 1800, 2)
+Iceberg (1000, 1000, 1) (2000, 1800, 2)
+Iceberg data files: ['FileFormat.PARQUET', 'FileFormat.PARQUET']
+~~~
+
+Windows 下若本地文件 URI 被解析为带前导斜杠的盘符路径，PyArrow 可能报 WinError 123。示例为 PyIceberg 指定 FsspecFileIO，使用不含特殊字符的本地临时路径。
