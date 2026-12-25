@@ -55,3 +55,9 @@ Iceberg data files: ['FileFormat.PARQUET', 'FileFormat.PARQUET']
 ~~~
 
 Windows 下若本地文件 URI 被解析为带前导斜杠的盘符路径，PyArrow 可能报 WinError 123。示例为 PyIceberg 指定 FsspecFileIO，使用不含特殊字符的本地临时路径。
+
+## 03 · Ray Data 清洗与按版本去重
+
+[运行说明与边界测试](ray-data-pipeline/README.md) · [流水线源码](ray-data-pipeline/pipeline.py)
+
+两批文档分别清洗后仍有 1080 行。按文档 ID 分组、保留最高有效修订后得到 900 行。此实验使用独立依赖，请按子目录说明运行。
