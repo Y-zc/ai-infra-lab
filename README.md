@@ -66,3 +66,7 @@ Windows 下若本地文件 URI 被解析为带前导斜杠的盘符路径，PyAr
 [第 603 篇 PDF 解析系统架构设计](https://blog.csdn.net/sjdgehi/article/details/173058879) · [运行说明](pdf-processing/README.md) · [源码](pdf-processing/pipeline.py)
 
 12 份合成文档演示租约回收、超时退避、异常隔离与旧结果防覆盖。
+
+## 05 · RAG 知识库排错
+
+[四个最小反例与运行说明](rag-lab/README.md) · [Python 源码](rag-lab/lab.py)
