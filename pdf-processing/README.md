@@ -1,5 +1,7 @@
 # PDF 解析与任务恢复
 
+[第 603 篇 PDF 解析系统架构设计](https://blog.csdn.net/sjdgehi/article/details/173058879)
+
 Python 3.11，SQLite ≥ 3.35。进入本目录，在独立虚拟环境执行：
 
 ~~~sh
