@@ -70,3 +70,8 @@ Windows 下若本地文件 URI 被解析为带前导斜杠的盘符路径，PyAr
 ## 05 · RAG 知识库排错
 
 [四个最小反例与运行说明](rag-lab/README.md) · [Python 源码](rag-lab/lab.py)
+
+- [第 604 篇 · RAG 文档切分实战：chunk overlap 从 0 调到 50，哪一步开始白花成本？](https://blog.csdn.net/sjdgehi/article/details/173101840)
+- [第 605 篇 · RAG 评测踩坑：Hit@3 达到 75%，为什么 MRR 反而更低？](https://blog.csdn.net/sjdgehi/article/details/173101864)
+- [第 606 篇 · RAG 多租户检索：库里明明有 3 条数据，为什么 Top 2 一条都没返回？](https://blog.csdn.net/sjdgehi/article/details/173101888)
+- [第 607 篇 · RAG 知识库增量更新：PDF 已换新版，为什么还能搜到被删除的旧条款？](https://blog.csdn.net/sjdgehi/article/details/173101914)
