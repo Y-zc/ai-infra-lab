@@ -75,3 +75,7 @@ Windows 下若本地文件 URI 被解析为带前导斜杠的盘符路径，PyAr
 - [第 605 篇 · RAG 评测踩坑：Hit@3 达到 75%，为什么 MRR 反而更低？](https://blog.csdn.net/sjdgehi/article/details/173101864)
 - [第 606 篇 · RAG 多租户检索：库里明明有 3 条数据，为什么 Top 2 一条都没返回？](https://blog.csdn.net/sjdgehi/article/details/173101888)
 - [第 607 篇 · RAG 知识库增量更新：PDF 已换新版，为什么还能搜到被删除的旧条款？](https://blog.csdn.net/sjdgehi/article/details/173101914)
+
+## 06 · 开发常见问题
+
+[Git、SQL、AI 工作流、Python 环境与接口重试](dev-basics/README.md) · [可执行示例](dev-basics/demo.py)
