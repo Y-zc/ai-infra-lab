@@ -79,3 +79,7 @@ Windows 下若本地文件 URI 被解析为带前导斜杠的盘符路径，PyAr
 ## 06 · 开发常见问题
 
 [Git、SQL、AI 工作流、Python 环境与接口重试](dev-basics/README.md) · [可执行示例](dev-basics/demo.py)
+
+## 07 · AI 应用与后端实验
+
+[工具调用、记忆、KV 缓存、MySQL 执行计划与 Java 线程采样](everyday-lab/README.md)
